@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pastoral Juvenil | Parroquia Santuario San Martín de Porres</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        fire: {
+                            50: '#fff7ed',
+                            100: '#ffedd5',
+                            300: '#fdba74',
+                            500: '#f97316',
+                            600: '#ea580c',
+                            700: '#c2410c',
+                            800: '#9a3412',
+                            900: '#7c2d12',
+                            accent: '#ff3b00',
+                            gold: '#ffb703'
+                        },
+                        dark: {
+                            bg: '#0a0d14',
+                            card: '#121824',
+                            border: '#1f293d',
+                            glass: 'rgba(18, 24, 36, 0.75)'
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'flame-glow': 'flameGlow 3s ease-in-out infinite alternate',
+                        'equalizer': 'equalizer 1s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        flameGlow: {
+                            '0%': { filter: 'drop-shadow(0 0 15px rgba(249, 115, 22, 0.4))' },
+                            '100%': { filter: 'drop-shadow(0 0 35px rgba(255, 59, 0, 0.8))' }
+                        },
+                        equalizer: {
+                            '0%': { height: '15%' },
+                            '100%': { height: '100%' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0a0d14;
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism gradient styling */
+        .glass-panel {
+            background: rgba(18, 24, 36, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card-hover:hover {
+            transform: translateY(-6px);
+            border-color: rgba(249, 115, 22, 0.5);
+            box-shadow: 0 12px 30px -10px rgba(249, 115, 22, 0.25);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #ffffff 0%, #fed7aa 50%, #f97316 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gradient-fire-text {
+            background: linear-gradient(135deg, #ffb703 0%, #f97316 50%, #ff3b00 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .flame-border {
+            position: relative;
+        }
+        .flame-border::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #f97316, #ff3b00, transparent);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0d14;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f293d;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f97316;
+        }
+
+        /* Animated grid background */
+        .bg-grid-pattern {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+
+        /* Bright glowing music note icon */
+        .music-note-glow {
+            color: #fb923c;
+            filter: drop-shadow(0 0 6px rgba(249, 115, 22, 0.85));
+        }
+    </style>
+</head>
+<body class="font-sans antialiased text-gray-200">
+
+    <!-- NAVBAR -->
+    <nav class="fixed top-0 left-0 w-full z-50 glass-panel border-b border-gray-800/60 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- BRAND / LOGO -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="relative w-12 h-12 flex items-center justify-center bg-gradient-to-br from-amber-500 via-orange-600 to-red-600 rounded-full p-0.5 shadow-lg shadow-orange-900/40 group-hover:scale-105 transition-transform duration-300">
+                        <div class="w-full h-full bg-dark-bg rounded-full flex items-center justify-center overflow-hidden relative">
+                            <img src="logo-pjn.jpg" alt="Logo PJ PSSMP" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <!-- Fallback SVG si aún no subes logo-pjn.jpg -->
+                            <svg style="display:none;" class="w-8 h-8 text-orange-500 animate-flame-glow" viewBox="0 0 100 100" fill="currentColor">
+                                <path d="M50 5 C30 25 35 45 25 55 C20 40 10 35 10 50 C10 75 28 95 50 95 C72 95 90 75 90 50 C90 30 75 20 65 35 C65 20 50 5 50 5 Z" fill="url(#flameGradient)"/>
+                                <rect x="46" y="25" width="8" height="50" rx="2" fill="#fff" opacity="0.9"/>
+                                <rect x="30" y="38" width="40" height="8" rx="2" fill="#fff" opacity="0.9"/>
+                                <defs>
+                                    <linearGradient id="flameGradient" x1="0%" y1="100%" x2="0%" y2="0%">
+                                        <stop offset="0%" stop-color="#ff3b00" />
+                                        <stop offset="50%" stop-color="#f97316" />
+                                        <stop offset="100%" stop-color="#ffb703" />
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="font-display font-black text-xl tracking-tight block leading-none">
+                            <span class="text-white">PJ</span> <span class="text-fire-500">PSSMP</span>
+                        </span>
+                        <span class="text-[10px] text-gray-400 font-medium tracking-widest uppercase block mt-1">
+                            Pastoral Juvenil • San Martín de Porres
+                        </span>
+                    </div>
+                </a>
+
+                <!-- DESKTOP NAV -->
+                <div class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                    <a href="#inicio" class="text-gray-300 hover:text-fire-500 transition-colors">Inicio</a>
+                    <a href="#nosotros" class="text-gray-300 hover:text-fire-500 transition-colors">Nosotros</a>
+                    <a href="#actividades" class="text-gray-300 hover:text-fire-500 transition-colors">Actividades</a>
+                    <a href="#musica" class="text-gray-300 hover:text-fire-500 transition-colors flex items-center gap-1.5">
+                        <i data-lucide="music" class="w-4 h-4 text-fire-500"></i> Música
+                    </a>
+                    <a href="#faq" class="text-gray-300 hover:text-fire-500 transition-colors">FAQ</a>
+                    <a href="#ubicacion" class="text-gray-300 hover:text-fire-500 transition-colors">Ubicación</a>
+                    <a href="https://www.instagram.com/pastoral.juvenil.pssmp?psln=czEzdDY1bWp4YjRr" target="_blank" rel="noopener noreferrer" class="text-pink-400 hover:text-pink-300 transition-colors flex items-center gap-1">
+                        <i data-lucide="instagram" class="w-4 h-4"></i> Instagram
+                    </a>
+                </div>
+
+                <!-- CTA BUTTON -->
+                <div class="hidden md:flex items-center gap-4">
+                    <a href="https://wa.me/51921608881?text=Hola%20Paty,%20quisiera%20informaci%C3%B3n%20sobre%20la%20Pastoral%20Juvenil%20PSSMP" target="_blank" rel="noopener noreferrer" class="relative inline-flex items-center justify-center p-0.5 overflow-hidden text-sm font-bold rounded-xl group bg-gradient-to-br from-amber-500 via-orange-500 to-red-600 group-hover:from-amber-500 group-hover:to-red-600 hover:text-white text-white shadow-lg shadow-orange-600/30 hover:shadow-orange-600/50 transition-all duration-300">
+                        <span class="relative px-5 py-2.5 transition-all ease-in duration-75 bg-dark-bg rounded-[10px] group-hover:bg-opacity-0 flex items-center gap-2">
+                            <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400 group-hover:text-white"></i>
+                            WhatsApp Paty
+                        </span>
+                    </a>
+                </div>
+
+                <!-- MOBILE MENU BUTTON -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="p-2 rounded-lg text-gray-400 hover:text-white hover:bg-gray-800/60 focus:outline-none">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- MOBILE MENU DRAWER -->
+        <div id="mobile-menu" class="hidden md:hidden glass-panel border-b border-gray-800 px-4 pt-3 pb-6 space-y-3">
+            <a href="#inicio" onclick="closeMobileMenu()" class="block py-2 text-gray-200 hover:text-fire-500 font-medium">Inicio</a>
+            <a href="#nosotros" onclick="closeMobileMenu()" class="block py-2 text-gray-200 hover:text-fire-500 font-medium">Nosotros</a>
+            <a href="#actividades" onclick="closeMobileMenu()" class="block py-2 text-gray-200 hover:text-fire-500 font-medium">Actividades</a>
+            <a href="#musica" onclick="closeMobileMenu()" class="block py-2 text-gray-200 hover:text-fire-500 font-medium flex items-center gap-2">
+                <i data-lucide="music" class="w-4 h-4 text-fire-500"></i> Música
+            </a>
+            <a href="#faq" onclick="closeMobileMenu()" class="block py-2 text-gray-200 hover:text-fire-500 font-medium">Preguntas Frecuentes</a>
+            <a href="#ubicacion" onclick="closeMobileMenu()" class="block py-2 text-gray-200 hover:text-fire-500 font-medium">Ubicación</a>
+            <a href="https://www.instagram.com/pastoral.juvenil.pssmp?psln=czEzdDY1bWp4YjRr" target="_blank" rel="noopener noreferrer" class="block py-2 text-pink-400 font-medium flex items-center gap-2">
+                <i data-lucide="instagram" class="w-4 h-4"></i> Instagram @pastoral.juvenil.pssmp
+            </a>
+            <a href="https://wa.me/51921608881?text=Hola%20Paty,%20quisiera%20informaci%C3%B3n%20sobre%20la%20Pastoral%20Juvenil%20PSSMP" target="_blank" rel="noopener noreferrer" class="w-full mt-2 py-3 bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold rounded-xl shadow-lg flex items-center justify-center gap-2">
+                <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp Paty (+51 921 608 881)
+            </a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="inicio" class="relative min-h-screen pt-32 pb-20 flex items-center justify-center overflow-hidden bg-grid-pattern">
+        
+        <!-- Glowing Light Orbs in Background -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-tr from-orange-600/20 to-red-600/10 rounded-full blur-[140px] pointer-events-none"></div>
+        <div class="absolute bottom-10 right-10 w-80 h-80 bg-amber-500/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            
+            <!-- ALERT BADGE -->
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel border border-orange-500/30 mb-8 animate-bounce-slow">
+                <span class="w-2.5 h-2.5 rounded-full bg-fire-500 animate-ping"></span>
+                <span class="text-xs sm:text-sm font-semibold text-orange-300">
+                    🔥 ¡Bienvenidos a la Pastoral Juvenil PSSMP!
+                </span>
+            </div>
+
+            <!-- HERO LOGO BADGE / GRAPHIC -->
+            <div class="mb-8 flex justify-center">
+                <div class="relative group">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-amber-500 via-orange-600 to-red-600 rounded-full blur opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-pulse"></div>
+                    <div class="relative w-36 h-36 sm:w-44 sm:h-44 bg-dark-card rounded-full p-2 flex flex-col items-center justify-center border border-orange-500/40 shadow-2xl">
+                        <div class="relative w-full h-full rounded-full flex flex-col items-center justify-center bg-gradient-to-b from-dark-bg to-dark-card overflow-hidden">
+                            <img src="logo-pjn.jpg" alt="Logo PJ PSSMP" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <!-- Fallback si aún no subes logo-pjn.jpg -->
+                            <div style="display:none;" class="w-full h-full flex-col items-center justify-center relative">
+                                <i data-lucide="flame" class="w-16 h-16 sm:w-20 sm:h-20 text-orange-500 drop-shadow-[0_0_15px_rgba(249,115,22,0.8)]"></i>
+                                <div class="absolute inset-0 flex items-center justify-center opacity-90">
+                                    <span class="font-display font-black text-2xl sm:text-3xl tracking-tighter drop-shadow-md">
+                                        <span class="text-white">PJ</span><span class="text-fire-500">PSSMP</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MAIN TITLE -->
+            <h1 class="font-display font-extrabold text-4xl sm:text-6xl md:text-7xl tracking-tight text-white mb-6 max-w-4xl mx-auto leading-tight">
+                ENCENDIDOS EN FE, <br class="hidden sm:inline" />
+                <span class="gradient-fire-text">UNIDOS PARA TRANSFORMAR</span>
+            </h1>
+
+            <p class="text-lg sm:text-xl text-gray-300 max-w-2xl mx-auto mb-10 leading-relaxed font-light">
+                Un espacio de encuentro, música, amistad y fe en la <strong class="text-white font-semibold">Parroquia Santuario San Martín de Porres</strong>.
+            </p>
+
+            <!-- MEETING TIME NOTIFICATION BANNER -->
+            <div class="max-w-xl mx-auto mb-10 p-4 rounded-2xl glass-panel border border-amber-500/20 bg-amber-500/5 text-left flex items-start gap-3">
+                <div class="p-2 bg-amber-500/20 rounded-xl text-amber-400 shrink-0 mt-0.5">
+                    <i data-lucide="calendar-clock" class="w-5 h-5"></i>
+                </div>
+                <div class="flex-1">
+                    <h4 class="text-sm font-bold text-amber-300 uppercase tracking-wider">Horarios & Próximos Encuentros</h4>
+                    <p class="text-xs sm:text-sm text-gray-300 mt-0.5">
+                        Estamos organizando la nueva temporada de reuniones. Para información directa escribe a nuestra coordinadora <strong class="text-white">Paty (+51 921 608 881)</strong>.
+                    </p>
+                </div>
+            </div>
+
+            <!-- ACTION BUTTONS -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="https://wa.me/51921608881?text=Hola%20Paty,%20quiero%20formar%20parte%20de%20la%20Pastoral%20Juvenil%20PSSMP" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-emerald-600 via-green-600 to-teal-600 text-white font-bold text-base shadow-xl shadow-green-600/30 hover:shadow-green-600/50 hover:scale-105 transition-all duration-300 flex items-center justify-center gap-2">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    Escribir a Paty (WhatsApp)
+                </a>
+                
+                <a href="https://www.instagram.com/pastoral.juvenil.pssmp?psln=czEzdDY1bWp4YjRr" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-4 rounded-2xl glass-panel border border-pink-500/40 text-pink-300 font-semibold text-base hover:bg-pink-500/20 hover:text-white transition-all duration-300 flex items-center justify-center gap-2">
+                    <i data-lucide="instagram" class="w-5 h-5 text-pink-400"></i>
+                    Instagram @pastoral.juvenil.pssmp
+                </a>
+            </div>
+
+            <!-- QUICK STATS -->
+            <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+                <div class="p-4 rounded-2xl glass-panel border border-gray-800">
+                    <span class="block font-display font-extrabold text-3xl text-amber-400">100%</span>
+                    <span class="text-xs text-gray-400 font-medium">Jóvenes Acogedores</span>
+                </div>
+                <div class="p-4 rounded-2xl glass-panel border border-gray-800">
+                    <span class="block font-display font-extrabold text-3xl text-orange-500">4+</span>
+                    <span class="text-xs text-gray-400 font-medium">Ministerios & Grupos</span>
+                </div>
+                <div class="p-4 rounded-2xl glass-panel border border-gray-800">
+                    <span class="block font-display font-extrabold text-3xl text-red-500">Misiones</span>
+                    <span class="text-xs text-gray-400 font-medium">Servicio Comunitario</span>
+                </div>
+                <div class="p-4 rounded-2xl glass-panel border border-gray-800">
+                    <span class="block font-display font-extrabold text-3xl text-amber-300">Música</span>
+                    <span class="text-xs text-gray-400 font-medium">Coro & Alabanza</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SOBRE NOSOTROS (NUESTRA IDENTIDAD) -->
+    <section id="nosotros" class="py-24 relative bg-dark-bg/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-xs font-bold text-fire-500 uppercase tracking-widest mb-3">¿Quiénes Somos?</h2>
+                <p class="font-display font-extrabold text-3xl sm:text-5xl text-white">
+                    Una comunidad vibrante de jóvenes en San Martín de Porres
+                </p>
+                <div class="w-20 h-1.5 bg-gradient-to-r from-amber-500 to-red-600 rounded-full mx-auto mt-4"></div>
+                <p class="mt-4 text-gray-400 text-base sm:text-lg">
+                    Inspirados por el ejemplo de humildad, amor y fraternidad de San Martín de Porres, la Pastoral Juvenil es un espacio seguro donde puedes expresarte, hacer verdaderos amigos y profundizar tu fe sin prejuicios.
+                </p>
+            </div>
+
+            <!-- PILLARS GRID -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Pillar 1 -->
+                <div class="p-8 rounded-3xl glass-panel glass-card-hover border border-gray-800 relative overflow-hidden group">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-500/20 to-orange-500/20 border border-amber-500/30 flex items-center justify-center text-amber-400 mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="heart-handshake" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-2">Comunidad & Hermandad</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Aquí no caminas solo. Encontrarás un grupo de amigos dispuestos a escucharte, apoyarte y compartir vivencias reales.
+                    </p>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="p-8 rounded-3xl glass-panel glass-card-hover border border-gray-800 relative overflow-hidden group">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-orange-500/20 to-red-500/20 border border-orange-500/30 flex items-center justify-center text-orange-400 mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="flame" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-2">Espiritualidad Viva</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Oración dinámica, noches de alabanza, adoración joven y reflexiones sobre la vida cotidiana a la luz del Evangelio.
+                    </p>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="p-8 rounded-3xl glass-panel glass-card-hover border border-gray-800 relative overflow-hidden group">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-red-500/20 to-amber-500/20 border border-red-500/30 flex items-center justify-center text-red-400 mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="music" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-2">Música & Expresión</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Desarrolla tus talentos artísticos en nuestro coro juvenil, ministerio de música, dinámicas y expresiones creativas.
+                    </p>
+                </div>
+
+                <!-- Pillar 4 -->
+                <div class="p-8 rounded-3xl glass-panel glass-card-hover border border-gray-800 relative overflow-hidden group">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-500/20 to-red-500/20 border border-amber-500/30 flex items-center justify-center text-amber-300 mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="sparkles" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-2">Misión & Solidaridad</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Ponemos la fe en acción ayudando a quienes más lo necesitan en nuestra comunidad y en las misiones parroquiales.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- INTERACTIVE MINISTERIES / AREAS SHOWCASE -->
+            <div class="mt-20 p-8 sm:p-12 rounded-3xl glass-panel border border-orange-500/20 relative overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-5">
+                        <span class="inline-block px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/30 text-orange-400 text-xs font-bold uppercase mb-4">
+                            Áreas de Participación
+                        </span>
+                        <h3 class="font-display font-bold text-2xl sm:text-3xl text-white mb-4">
+                            ¿Dónde te gustaría desenvolverte?
+                        </h3>
+                        <p class="text-gray-300 text-sm leading-relaxed mb-6">
+                            Cada persona tiene dones únicos. En la Pastoral Juvenil de San Martín de Porres contamos con diversos equipos donde puedes integrarte según tus gustos y vocación.
+                        </p>
+                        <button onclick="openModal()" class="px-6 py-3 rounded-xl bg-fire-500 hover:bg-fire-600 text-white font-bold text-sm transition-all flex items-center gap-2">
+                            <i data-lucide="check-circle-2" class="w-4 h-4"></i> Elegir mi área
+                        </button>
+                    </div>
+
+                    <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="p-5 rounded-2xl bg-dark-card/90 border border-gray-800 flex items-start gap-4">
+                            <div class="p-3 bg-orange-500/20 rounded-xl text-orange-400 shrink-0">
+                                <i data-lucide="mic" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-base">Coro Juvenil & Alabanza</h4>
+                                <p class="text-xs text-gray-400 mt-1">Voces e instrumentos para animar las misas juveniles y noches de oración.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-dark-card/90 border border-gray-800 flex items-start gap-4">
+                            <div class="p-3 bg-amber-500/20 rounded-xl text-amber-400 shrink-0">
+                                <i data-lucide="clapperboard" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-base">Medios & Arte Creativo</h4>
+                                <p class="text-xs text-gray-400 mt-1">Fotografía, diseño, redes sociales, teatro y dramatizaciones.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-dark-card/90 border border-gray-800 flex items-start gap-4">
+                            <div class="p-3 bg-red-500/20 rounded-xl text-red-400 shrink-0">
+                                <i data-lucide="heart" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-base">Acción Social & Misiones</h4>
+                                <p class="text-xs text-gray-400 mt-1">Organización de campañas solidarias, visitas y proyección comunitaria.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-dark-card/90 border border-gray-800 flex items-start gap-4">
+                            <div class="p-3 bg-orange-500/20 rounded-xl text-orange-300 shrink-0">
+                                <i data-lucide="users" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-base">Acogida & Dinámicas</h4>
+                                <p class="text-xs text-gray-400 mt-1">Juegos de integración, bienvenida a nuevos miembros y fraternidad.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ACTIVIDADES Y ENCUENTROS -->
+    <section id="actividades" class="py-24 relative bg-dark-card/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                <div>
+                    <h2 class="text-xs font-bold text-fire-500 uppercase tracking-widest mb-2">Vida Parroquial</h2>
+                    <p class="font-display font-extrabold text-3xl sm:text-4xl text-white">
+                        Actividades & Eventos Juveniles
+                    </p>
+                </div>
+                <p class="text-gray-400 text-sm max-w-md mt-4 md:mt-0">
+                    Nuestras reuniones y jornadas combinan momentos de diversión, reflexión, música en vivo y trabajo en equipo.
+                </p>
+            </div>
+
+            <!-- ACTIVITY CARDS GRID -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Card 1 -->
+                <div class="rounded-3xl glass-panel border border-gray-800 overflow-hidden group hover:border-orange-500/50 transition-all duration-300 flex flex-col">
+                    <div class="h-48 bg-gradient-to-tr from-orange-900/60 to-amber-600/40 relative flex items-center justify-center p-6">
+                        <div class="absolute inset-0 bg-black/30"></div>
+                        <div class="relative z-10 text-center">
+                            <span class="px-3 py-1 rounded-full bg-orange-500/20 border border-orange-400/40 text-amber-300 text-xs font-bold uppercase tracking-wider">
+                                Espiritualidad & Música
+                            </span>
+                            <h3 class="font-display font-extrabold text-2xl text-white mt-2">Noches de Adoración & Fuego</h3>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <p class="text-sm text-gray-300 mb-6 leading-relaxed">
+                            Espacios especiales de oración cantada, testimonios de fe y un clima de paz profunda para desconectar del estrés semanal.
+                        </p>
+                        <div>
+                            <div class="flex items-center gap-2 text-xs text-amber-400 font-semibold mb-4">
+                                <i data-lucide="clock" class="w-4 h-4"></i>
+                                <span>Fechas publicadas mensualmente</span>
+                            </div>
+                            <button onclick="openModal('Noches de Adoración')" class="w-full py-2.5 rounded-xl bg-gray-800 hover:bg-fire-500 text-white font-bold text-xs transition-colors flex items-center justify-center gap-2">
+                                <i data-lucide="bell" class="w-4 h-4"></i> Avisarme de la próxima fecha
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="rounded-3xl glass-panel border border-gray-800 overflow-hidden group hover:border-orange-500/50 transition-all duration-300 flex flex-col">
+                    <div class="h-48 bg-gradient-to-tr from-red-900/60 to-orange-600/40 relative flex items-center justify-center p-6">
+                        <div class="absolute inset-0 bg-black/30"></div>
+                        <div class="relative z-10 text-center">
+                            <span class="px-3 py-1 rounded-full bg-red-500/20 border border-red-400/40 text-red-300 text-xs font-bold uppercase tracking-wider">
+                                Experiencia Clave
+                            </span>
+                            <h3 class="font-display font-extrabold text-2xl text-white mt-2">Retiros Juveniles "REVIVE"</h3>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <p class="text-sm text-gray-300 mb-6 leading-relaxed">
+                            Un fin de semana fuera de la ciudad para recargar energías, sanar heridas, hacer amistades para toda la vida y encontrarte con Dios.
+                        </p>
+                        <div>
+                            <div class="flex items-center gap-2 text-xs text-amber-400 font-semibold mb-4">
+                                <i data-lucide="calendar" class="w-4 h-4"></i>
+                                <span>Temporada Anual</span>
+                            </div>
+                            <button onclick="openModal('Retiros REVIVE')" class="w-full py-2.5 rounded-xl bg-gray-800 hover:bg-fire-500 text-white font-bold text-xs transition-colors flex items-center justify-center gap-2">
+                                <i data-lucide="info" class="w-4 h-4"></i> Solicitar Información
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="rounded-3xl glass-panel border border-gray-800 overflow-hidden group hover:border-orange-500/50 transition-all duration-300 flex flex-col">
+                    <div class="h-48 bg-gradient-to-tr from-amber-900/60 to-yellow-600/40 relative flex items-center justify-center p-6">
+                        <div class="absolute inset-0 bg-black/30"></div>
+                        <div class="relative z-10 text-center">
+                            <span class="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-bold uppercase tracking-wider">
+                                Integración & Juegos
+                            </span>
+                            <h3 class="font-display font-extrabold text-2xl text-white mt-2">Jornadas Deportivas & Mates</h3>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <p class="text-sm text-gray-300 mb-6 leading-relaxed">
+                            Tarde de deportes, juegos de mesa, debates sobre temas juveniles, dinámicas de grupo y compartir entre amigos.
+                        </p>
+                        <div>
+                            <div class="flex items-center gap-2 text-xs text-amber-400 font-semibold mb-4">
+                                <i data-lucide="smile" class="w-4 h-4"></i>
+                                <span>Ambiente 100% de Amistad</span>
+                            </div>
+                            <button onclick="openModal('Jornadas de Integración')" class="w-full py-2.5 rounded-xl bg-gray-800 hover:bg-fire-500 text-white font-bold text-xs transition-colors flex items-center justify-center gap-2">
+                                <i data-lucide="user-check" class="w-4 h-4"></i> ¡Quiero Asistir!
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE MÚSICA ("SONIDO DEL FUEGO") -->
+    <section id="musica" class="py-24 relative bg-dark-bg border-t border-b border-gray-800/80 overflow-hidden">
+        
+        <!-- Glow Effect Behind Music Player -->
+        <div class="absolute top-1/2 right-10 w-96 h-96 bg-orange-600/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="px-3 py-1 rounded-full bg-orange-500/20 border border-orange-500/40 text-orange-400 text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 mb-3">
+                    <i data-lucide="radio" class="w-3.5 h-3.5 animate-pulse"></i> Música & Alabanza
+                </span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white">
+                    Sonido de la Pastoral
+                </h2>
+                <p class="mt-4 text-gray-400 text-sm sm:text-base">
+                    La música une corazones y eleva la fe. Escucha nuestra selección de canciones juveniles católicas e inspírate donde estés.
+                </p>
+            </div>
+
+            <!-- MUSIC PLAYER INTERFACE -->
+            <div class="max-w-4xl mx-auto rounded-3xl glass-panel border border-orange-500/30 p-6 sm:p-10 shadow-2xl relative">
+                
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                    
+                    <!-- ALBUM ART & EQUALIZER -->
+                    <div class="md:col-span-5 flex flex-col items-center">
+                        <div class="relative w-56 h-56 rounded-2xl overflow-hidden bg-gradient-to-br from-orange-600 to-red-700 p-1 shadow-2xl group">
+                            <div class="w-full h-full bg-dark-bg rounded-xl flex flex-col items-center justify-center relative p-6 text-center">
+                                <i data-lucide="music-4" class="w-20 h-20 text-orange-500 mb-2 animate-pulse"></i>
+                                <span class="font-display font-black text-lg text-white">Música PJ PSSMP</span>
+                                <span class="text-xs text-orange-400 mt-1">Canciones que inspiran</span>
+                                
+                                <!-- Equalizer Bar Overlay when playing -->
+                                <div id="equalizer-container" class="hidden absolute bottom-3 flex items-end gap-1.5 h-8">
+                                    <span class="w-1.5 bg-orange-500 rounded-full animate-equalizer" style="animation-duration: 0.8s;"></span>
+                                    <span class="w-1.5 bg-amber-400 rounded-full animate-equalizer" style="animation-duration: 0.5s;"></span>
+                                    <span class="w-1.5 bg-red-500 rounded-full animate-equalizer" style="animation-duration: 0.9s;"></span>
+                                    <span class="w-1.5 bg-orange-400 rounded-full animate-equalizer" style="animation-duration: 0.6s;"></span>
+                                    <span class="w-1.5 bg-amber-300 rounded-full animate-equalizer" style="animation-duration: 0.7s;"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PLAYER CONTROLS & TRACK LIST -->
+                    <div class="md:col-span-7 flex flex-col justify-between">
+                        
+                        <!-- CURRENTLY PLAYING INFO -->
+                        <div class="mb-6">
+                            <span class="text-xs text-orange-400 font-bold uppercase tracking-widest block mb-1">
+                                Reproduciendo ahora
+                            </span>
+                            <h3 id="current-song-title" class="font-display font-extrabold text-2xl text-white">
+                                Sinceramente
+                            </h3>
+                            <p id="current-song-artist" class="text-sm text-gray-400">
+                                Hakuna Group Music
+                            </p>
+                        </div>
+
+                        <!-- PROGRESS BAR -->
+                        <div class="mb-6">
+                            <div class="w-full bg-gray-800 h-2 rounded-full overflow-hidden cursor-pointer" id="progress-bar-container" onclick="seekAudio(event)">
+                                <div id="progress-bar" class="bg-gradient-to-r from-amber-500 to-orange-500 h-full w-0 transition-all duration-200"></div>
+                            </div>
+                            <div class="flex justify-between text-xs text-gray-400 mt-2 font-mono">
+                                <span id="current-time">0:00</span>
+                                <span id="total-duration">3:52</span>
+                            </div>
+                        </div>
+
+                        <!-- AUDIO PLAYER CONTROLS -->
+                        <div class="flex items-center justify-between mb-8">
+                            <button onclick="prevSong()" class="p-3 text-gray-400 hover:text-white hover:bg-gray-800 rounded-full transition-colors">
+                                <i data-lucide="skip-back" class="w-6 h-6"></i>
+                            </button>
+
+                            <button id="play-btn" onclick="togglePlay()" class="w-16 h-16 rounded-full bg-gradient-to-r from-amber-500 via-orange-600 to-red-600 text-white flex items-center justify-center shadow-lg shadow-orange-600/40 hover:scale-105 transition-transform">
+                                <i data-lucide="play" id="play-icon" class="w-8 h-8 ml-1"></i>
+                            </button>
+
+                            <button onclick="nextSong()" class="p-3 text-gray-400 hover:text-white hover:bg-gray-800 rounded-full transition-colors">
+                                <i data-lucide="skip-forward" class="w-6 h-6"></i>
+                            </button>
+                        </div>
+
+                        <!-- SONG SELECTOR LIST (Todas con la nota musical brillante) -->
+                        <div class="space-y-2 border-t border-gray-800/80 pt-4 max-h-48 overflow-y-auto pr-2">
+                            
+                            <div onclick="selectSong(0)" class="song-item p-2.5 rounded-xl bg-orange-500/20 border border-orange-500/40 flex items-center justify-between cursor-pointer hover:bg-gray-800/60 transition-colors">
+                                <div class="flex items-center gap-3">
+                                    <i data-lucide="music" class="w-4 h-4 music-note-glow"></i>
+                                    <div>
+                                        <h4 class="text-xs font-bold text-white">1. Sinceramente</h4>
+                                        <p class="text-[10px] text-gray-400">Hakuna Group Music</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs text-gray-400 font-mono">3:52</span>
+                            </div>
+
+                            <div onclick="selectSong(1)" class="song-item p-2.5 rounded-xl bg-dark-bg/50 border border-gray-800 flex items-center justify-between cursor-pointer hover:bg-gray-800/60 transition-colors">
+                                <div class="flex items-center gap-3">
+                                    <i data-lucide="music" class="w-4 h-4 music-note-glow"></i>
+                                    <div>
+                                        <h4 class="text-xs font-bold text-gray-200">2. Baila y déjate de historias</h4>
+                                        <p class="text-[10px] text-gray-400">Hakuna Group Music</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs text-gray-400 font-mono">3:34</span>
+                            </div>
+
+                            <div onclick="selectSong(2)" class="song-item p-2.5 rounded-xl bg-dark-bg/50 border border-gray-800 flex items-center justify-between cursor-pointer hover:bg-gray-800/60 transition-colors">
+                                <div class="flex items-center gap-3">
+                                    <i data-lucide="music" class="w-4 h-4 music-note-glow"></i>
+                                    <div>
+                                        <h4 class="text-xs font-bold text-gray-200">3. La Fila</h4>
+                                        <p class="text-[10px] text-gray-400">Hakuna Group Music</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs text-gray-400 font-mono">4:02</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PREGUNTAS FRECUENTES (FAQ) -->
+    <section id="faq" class="py-24 relative bg-dark-bg">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center mb-16">
+                <h2 class="text-xs font-bold text-fire-500 uppercase tracking-widest mb-2">Resolvemos tus dudas</h2>
+                <p class="font-display font-extrabold text-3xl sm:text-4xl text-white">
+                    Preguntas Frecuentes
+                </p>
+                <p class="mt-3 text-gray-400 text-sm">
+                    Todo lo que necesitas saber antes de tu primera visita.
+                </p>
+            </div>
+
+            <!-- FAQ ACCORDION LIST -->
+            <div class="space-y-4">
+                
+                <!-- FAQ 1 -->
+                <div class="rounded-2xl glass-panel border border-gray-800 overflow-hidden">
+                    <button onclick="toggleFaq(1)" class="w-full p-6 text-left flex items-center justify-between focus:outline-none">
+                        <span class="font-display font-bold text-base sm:text-lg text-white">
+                            ¿A partir de qué edad puedo unirme a la Pastoral Juvenil?
+                        </span>
+                        <i data-lucide="chevron-down" id="faq-icon-1" class="w-5 h-5 text-orange-400 transition-transform duration-300"></i>
+                    </button>
+                    <div id="faq-answer-1" class="hidden px-6 pb-6 text-sm text-gray-300 leading-relaxed border-t border-gray-800/60 pt-4">
+                        Nuestra pastoral acoge a adolescentes y jóvenes desde los <strong>13 hasta los 28+ años</strong>. Contamos con dinámicas adaptadas para que te sientas a gusto según tu etapa.
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="rounded-2xl glass-panel border border-gray-800 overflow-hidden">
+                    <button onclick="toggleFaq(2)" class="w-full p-6 text-left flex items-center justify-between focus:outline-none">
+                        <span class="font-display font-bold text-base sm:text-lg text-white">
+                            ¿Cuándo y a qué hora son las reuniones?
+                        </span>
+                        <i data-lucide="chevron-down" id="faq-icon-2" class="w-5 h-5 text-orange-400 transition-transform duration-300"></i>
+                    </button>
+                    <div id="faq-answer-2" class="hidden px-6 pb-6 text-sm text-gray-300 leading-relaxed border-t border-gray-800/60 pt-4">
+                        Por el momento estamos reestructurando los horarios de la nueva temporada. Puedes contactar directamente a la coordinadora <strong>Paty (+51 921 608 881)</strong> o seguir nuestro Instagram <a href="https://www.instagram.com/pastoral.juvenil.pssmp?psln=czEzdDY1bWp4YjRr" target="_blank" rel="noopener noreferrer" class="text-pink-400 hover:underline font-semibold">@pastoral.juvenil.pssmp</a> para enterarte de las fechas.
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="rounded-2xl glass-panel border border-gray-800 overflow-hidden">
+                    <button onclick="toggleFaq(3)" class="w-full p-6 text-left flex items-center justify-between focus:outline-none">
+                        <span class="font-display font-bold text-base sm:text-lg text-white">
+                            ¿Tiene algún costo participar en el grupo?
+                        </span>
+                        <i data-lucide="chevron-down" id="faq-icon-3" class="w-5 h-5 text-orange-400 transition-transform duration-300"></i>
+                    </button>
+                    <div id="faq-answer-3" class="hidden px-6 pb-6 text-sm text-gray-300 leading-relaxed border-t border-gray-800/60 pt-4">
+                        <strong>¡Absolutamente no!</strong> La participación en la pastoral es totalmente libre y gratuita. Solo en eventos especiales fuera de la parroquia (como retiros o campamentos) se solicita un aporte voluntario para transporte y alimentación.
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="rounded-2xl glass-panel border border-gray-800 overflow-hidden">
+                    <button onclick="toggleFaq(4)" class="w-full p-6 text-left flex items-center justify-between focus:outline-none">
+                        <span class="font-display font-bold text-base sm:text-lg text-white">
+                            ¿Puedo ir solo o debo ir con algún amigo?
+                        </span>
+                        <i data-lucide="chevron-down" id="faq-icon-4" class="w-5 h-5 text-orange-400 transition-transform duration-300"></i>
+                    </button>
+                    <div id="faq-answer-4" class="hidden px-6 pb-6 text-sm text-gray-300 leading-relaxed border-t border-gray-800/60 pt-4">
+                        ¡Puedes venir solo con total confianza! Nuestro equipo de bienvenida te recibirá con los brazos abiertos y te integrará con otros jóvenes desde el primer día. Si prefieres venir con un amigo/a, ¡también son súper bienvenidos!
+                    </div>
+                </div>
+
+                <!-- FAQ 5 -->
+                <div class="rounded-2xl glass-panel border border-gray-800 overflow-hidden">
+                    <button onclick="toggleFaq(5)" class="w-full p-6 text-left flex items-center justify-between focus:outline-none">
+                        <span class="font-display font-bold text-base sm:text-lg text-white">
+                            ¿Necesito experiencia previa en la iglesia o haber hecho la confirmación?
+                        </span>
+                        <i data-lucide="chevron-down" id="faq-icon-5" class="w-5 h-5 text-orange-400 transition-transform duration-300"></i>
+                    </button>
+                    <div id="faq-answer-5" class="hidden px-6 pb-6 text-sm text-gray-300 leading-relaxed border-t border-gray-800/60 pt-4">
+                        No se requiere ningún requisito de experiencia. No importa si apenas te estás acercando a la fe o si ya llevas tiempo participando; la pastoral es una comunidad para aprender y crecer juntos a tu propio ritmo.
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- UBICACIÓN & GOOGLE MAPS -->
+    <section id="ubicacion" class="py-24 relative bg-dark-card/60 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- LOCATION INFO CARD -->
+                <div class="lg:col-span-5">
+                    <span class="text-xs font-bold text-fire-500 uppercase tracking-widest block mb-2">Visítanos</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mb-6">
+                        Ubicación del Santuario
+                    </h2>
+                    
+                    <p class="text-gray-300 text-sm leading-relaxed mb-8">
+                        Nos encontramos en la <strong>Parroquia Santuario San Martín de Porres</strong>. Te invitamos a conocer el templo, participar en las misas comunitarias y unirte a nuestros encuentros juveniles.
+                    </p>
+
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-start gap-3">
+                            <div class="p-2.5 bg-orange-500/20 rounded-xl text-orange-400 shrink-0 mt-1">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-white">Dirección</h4>
+                                <p class="text-xs text-gray-400">Av. Juan XXIII Cuadra 3, San Martín de Porres, Lima, Perú</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <div class="p-2.5 bg-amber-500/20 rounded-xl text-amber-400 shrink-0 mt-1">
+                                <i data-lucide="church" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-white">Santuario</h4>
+                                <p class="text-xs text-gray-400">Parroquia Santuario San Martín de Porres (PSP JSMP)</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <div class="p-2.5 bg-red-500/20 rounded-xl text-red-400 shrink-0 mt-1">
+                                <i data-lucide="message-square" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-white">Atención & Consultas</h4>
+                                <p class="text-xs text-gray-400">Escríbenos a nuestras redes o WhatsApp para atención directa.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- DIRECT GOOGLE MAPS LINK BUTTON -->
+                    <a href="https://maps.app.goo.gl/qrNKVt2yrDLEun4o9" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-fire-500 to-orange-600 text-white font-bold text-sm shadow-lg shadow-orange-600/30 hover:scale-105 transition-all">
+                        <i data-lucide="navigation" class="w-4 h-4"></i>
+                        Abrir en Google Maps
+                    </a>
+                </div>
+
+                <!-- MAP EMBED CONTAINER -->
+                <div class="lg:col-span-7">
+                    <div class="rounded-3xl glass-panel border border-orange-500/30 p-2 shadow-2xl relative overflow-hidden h-[420px]">
+                        <iframe 
+                            src="https://maps.google.com/maps?q=Parroquia+Santuario+San+Martin+de+Porres+Av.+Juan+XXIII+Lima+Peru&t=&z=17&ie=UTF8&iwloc=&output=embed" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0; filter: grayscale(0.15) contrast(1.08);" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade"
+                            class="rounded-2xl w-full h-full">
+                        </iframe>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-dark-bg border-t border-gray-800/80 pt-16 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+                
+                <!-- Col 1: Logo & About -->
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-fire-500/20 border border-fire-500/40 flex items-center justify-center text-fire-500 font-bold overflow-hidden">
+                            <img src="logo-pjn.jpg" alt="Logo" class="w-full h-full object-cover" onerror="this.style.display='none'; this.parentElement.innerHTML='🔥';">
+                        </div>
+                        <span class="font-display font-black text-xl">
+                            <span class="text-white">PJ</span> <span class="text-fire-500">PSSMP</span>
+                        </span>
+                    </div>
+                    <p class="text-sm text-gray-400 max-w-sm leading-relaxed mb-4">
+                        Pastoral Juvenil de la Parroquia Santuario San Martín de Porres (PSSMP). Un grupo alegre, dinámico y comprometido con la evangelización joven.
+                    </p>
+
+                    <p class="text-xs text-gray-300 font-semibold mb-6 flex items-center gap-2">
+                        <i data-lucide="user-check" class="w-4 h-4 text-emerald-400"></i> Coordinadora Paty: 
+                        <a href="https://wa.me/51921608881" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:underline">+51 921 608 881</a>
+                    </p>
+                    
+                    <!-- Social Icons -->
+                    <div class="flex items-center gap-3">
+                        <a href="https://maps.app.goo.gl/qrNKVt2yrDLEun4o9" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl bg-gray-800/80 hover:bg-fire-500 text-gray-300 hover:text-white transition-colors" title="Google Maps">
+                            <i data-lucide="map-pin" class="w-4 h-4"></i>
+                        </a>
+                        <a href="https://wa.me/51921608881?text=Hola%20Paty,%20quisiera%20informaci%C3%B3n%20sobre%20la%20Pastoral%20Juvenil%20PSSMP" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl bg-gray-800/80 hover:bg-emerald-600 text-gray-300 hover:text-white transition-colors" title="WhatsApp Coordinadora Paty">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        </a>
+                        <a href="https://www.instagram.com/pastoral.juvenil.pssmp?psln=czEzdDY1bWp4YjRr" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] text-white shadow-lg shadow-pink-600/30 hover:scale-110 transition-all duration-300 flex items-center justify-center" title="Instagram @pastoral.juvenil.pssmp">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg>
+                        </a>
+                        <a href="#musica" class="p-2.5 rounded-xl bg-gray-800/80 hover:bg-fire-500 text-gray-300 hover:text-white transition-colors" title="Música">
+                            <i data-lucide="music" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Col 2: Quick Links -->
+                <div>
+                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Secciones</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#inicio" class="hover:text-fire-500 transition-colors">Inicio</a></li>
+                        <li><a href="#nosotros" class="hover:text-fire-500 transition-colors">Nosotros</a></li>
+                        <li><a href="#actividades" class="hover:text-fire-500 transition-colors">Actividades</a></li>
+                        <li><a href="#musica" class="hover:text-fire-500 transition-colors">Música</a></li>
+                        <li><a href="#faq" class="hover:text-fire-500 transition-colors">Preguntas Frecuentes</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Contact Info -->
+                <div>
+                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Comunidad</h4>
+                    <p class="text-xs text-gray-400 mb-3">
+                        Parroquia Santuario San Martín de Porres
+                    </p>
+                    <span class="inline-block px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/30 text-orange-400 text-xs font-semibold">
+                        ⚡ ¡Jóvenes en Acción!
+                    </span>
+                </div>
+
+            </div>
+
+            <div class="border-t border-gray-800/60 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-4">
+                <p>© <span id="year"></span> Pastoral Juvenil - Parroquia Santuario San Martín de Porres (PSSMP). Todos los derechos reservados.</p>
+                <p class="text-gray-400">Creado con ❤️ para los jóvenes de la parroquia</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- REGISTRATION / CONTACT MODAL -->
+    <div id="join-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="relative w-full max-w-lg rounded-3xl glass-panel border border-orange-500/40 p-6 sm:p-8 bg-dark-card shadow-2xl">
+            
+            <button onclick="closeModal()" class="absolute top-4 right-4 p-2 text-gray-400 hover:text-white rounded-full bg-gray-800/50">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="text-center mb-6">
+                <div class="w-12 h-12 bg-orange-500/20 text-orange-400 rounded-2xl flex items-center justify-center mx-auto mb-3">
+                    <i data-lucide="flame" class="w-6 h-6"></i>
+                </div>
+                <h3 class="font-display font-bold text-2xl text-white">¡Únete a PJ PSSMP!</h3>
+                <p class="text-xs text-gray-400 mt-1" id="modal-subtitle">
+                    Déjanos tus datos o escribe directamente a nuestra coordinadora <strong class="text-amber-400">Paty (+51 921 608 881)</strong>.
+                </p>
+                <div class="mt-4">
+                    <a href="https://wa.me/51921608881?text=Hola%20Paty,%20quisiera%20unirme%20a%20la%20Pastoral%20Juvenil%20PSSMP" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-lg transition-colors">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i> Escribir directamente a Paty por WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <form id="signup-form" onsubmit="handleFormSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-medium text-gray-300 mb-1">Nombre Completo</label>
+                    <input type="text" required placeholder="Ej. Juan Pérez" class="w-full px-4 py-3 rounded-xl bg-gray-900/90 border border-gray-700 text-white text-sm focus:border-orange-500 focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-gray-300 mb-1">Número de WhatsApp / Teléfono</label>
+                    <input type="tel" required placeholder="Ej. +51 987 654 321" class="w-full px-4 py-3 rounded-xl bg-gray-900/90 border border-gray-700 text-white text-sm focus:border-orange-500 focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-gray-300 mb-1">¿Qué área o interés tienes? (Opcional)</label>
+                    <select class="w-full px-4 py-3 rounded-xl bg-gray-900/90 border border-gray-700 text-white text-sm focus:border-orange-500 focus:outline-none">
+                        <option value="general">Reuniones Generales / Amistad</option>
+                        <option value="musica">Música / Coro Juvenil</option>
+                        <option value="misiones">Misiones & Servicio Social</option>
+                        <option value="arte">Arte / Redes & Teatro</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-500 via-orange-600 to-red-600 text-white font-bold text-sm shadow-lg shadow-orange-600/30 hover:opacity-95 transition-opacity mt-2">
+                    ¡Enviar Registro y Recibir Info!
+                </button>
+            </form>
+
+            <div id="form-success" class="hidden text-center py-6 space-y-3">
+                <i data-lucide="check-circle" class="w-12 h-12 text-emerald-400 mx-auto"></i>
+                <h4 class="font-bold text-lg text-white">¡Gracias por registrarte!</h4>
+                <p class="text-xs text-gray-300">Te contactaremos muy pronto por WhatsApp con toda la información de nuestras próximas fechas.</p>
+                <button onclick="closeModal()" class="px-6 py-2 rounded-xl bg-gray-800 text-white font-semibold text-xs mt-2">
+                    Cerrar
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- AUDIO ELEMENT (Para reproducir tus .mp3 subidos a GitHub) -->
+    <audio id="real-audio-player" preload="metadata"></audio>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Set Copyright Year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        function closeMobileMenu() {
+            mobileMenu.classList.add('hidden');
+        }
+
+        // Modal Functionality
+        function openModal(activityName = '') {
+            const modal = document.getElementById('join-modal');
+            const subtitle = document.getElementById('modal-subtitle');
+            const form = document.getElementById('signup-form');
+            const success = document.getElementById('form-success');
+
+            form.reset();
+            form.classList.remove('hidden');
+            success.classList.add('hidden');
+
+            if (activityName) {
+                subtitle.textContent = `Interés en: ${activityName}. Déjanos tu WhatsApp para informarte de la fecha.`;
+            } else {
+                subtitle.textContent = 'Déjanos tus datos para enviarte los detalles de nuestra próxima reunión por WhatsApp.';
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('join-modal').classList.add('hidden');
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            document.getElementById('signup-form').classList.add('hidden');
+            document.getElementById('form-success').classList.remove('hidden');
+        }
+
+        // FAQ Toggle Logic
+        function toggleFaq(index) {
+            const answer = document.getElementById(`faq-answer-${index}`);
+            const icon = document.getElementById(`faq-icon-${index}`);
+
+            if (answer.classList.contains('hidden')) {
+                answer.classList.remove('hidden');
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                answer.classList.add('hidden');
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // AUDIO PLAYER LOGIC
+        const songList = [
+            {
+                title: "Sinceramente",
+                artist: "Hakuna Group Music",
+                duration: "3:52",
+                file: "sinceramente.mp3",
+                freq: 392
+            },
+            {
+                title: "Baila y déjate de historias",
+                artist: "Hakuna Group Music",
+                duration: "3:34",
+                file: "baila-y-dejate-de-historias.mp3",
+                freq: 349
+            },
+            {
+                title: "La Fila",
+                artist: "Hakuna Group Music",
+                duration: "4:02",
+                file: "la-fila.mp3",
+                freq: 440
+            }
+        ];
+
+        const audioEl = document.getElementById('real-audio-player');
+        let currentSongIndex = 0;
+        let isPlaying = false;
+        let useFallbackSynth = false;
+        let playInterval = null;
+        let currentSeconds = 0;
+        let audioCtx = null;
+        let oscillator = null;
+
+        function formatTime(secs) {
+            const m = Math.floor(secs / 60);
+            const s = Math.floor(secs % 60);
+            return `${m}:${s < 10 ? '0' : ''}${s}`;
+        }
+
+        audioEl.addEventListener('timeupdate', () => {
+            if (!useFallbackSynth && audioEl.duration) {
+                const percent = (audioEl.currentTime / audioEl.duration) * 100;
+                document.getElementById('progress-bar').style.width = `${percent}%`;
+                document.getElementById('current-time').textContent = formatTime(audioEl.currentTime);
+                document.getElementById('total-duration').textContent = formatTime(audioEl.duration);
+            }
+        });
+
+        audioEl.addEventListener('ended', () => {
+            nextSong();
+        });
+
+        function updateSongUI() {
+            const song = songList[currentSongIndex];
+            document.getElementById('current-song-title').textContent = song.title;
+            document.getElementById('current-song-artist').textContent = song.artist;
+            document.getElementById('total-duration').textContent = song.duration;
+            document.getElementById('current-time').textContent = '0:00';
+            document.getElementById('progress-bar').style.width = '0%';
+            currentSeconds = 0;
+
+            const items = document.querySelectorAll('.song-item');
+            items.forEach((item, idx) => {
+                if (idx === currentSongIndex) {
+                    item.className = "song-item p-2.5 rounded-xl bg-orange-500/20 border border-orange-500/40 flex items-center justify-between cursor-pointer transition-colors";
+                } else {
+                    item.className = "song-item p-2.5 rounded-xl bg-dark-bg/50 border border-gray-800 flex items-center justify-between cursor-pointer hover:bg-gray-800/60 transition-colors";
+                }
+            });
+        }
+
+        function playCurrentSong() {
+            const song = songList[currentSongIndex];
+            audioEl.src = song.file;
+            audioEl.play().then(() => {
+                useFallbackSynth = false;
+                stopAudioSynth();
+                clearInterval(playInterval);
+            }).catch(() => {
+                // Si el archivo .mp3 aún no está subido a GitHub, usa el sonido de prueba
+                useFallbackSynth = true;
+                startAudioSynth();
+                startTimer();
+            });
+        }
+
+        function togglePlay() {
+            isPlaying = !isPlaying;
+            const playIcon = document.getElementById('play-icon');
+            const equalizer = document.getElementById('equalizer-container');
+
+            if (isPlaying) {
+                playIcon.setAttribute('data-lucide', 'pause');
+                equalizer.classList.remove('hidden');
+                playCurrentSong();
+            } else {
+                playIcon.setAttribute('data-lucide', 'play');
+                equalizer.classList.add('hidden');
+                audioEl.pause();
+                stopAudioSynth();
+                clearInterval(playInterval);
+            }
+            lucide.createIcons();
+        }
+
+        function selectSong(index) {
+            currentSongIndex = index;
+            updateSongUI();
+            if (isPlaying) {
+                playCurrentSong();
+            }
+        }
+
+        function nextSong() {
+            currentSongIndex = (currentSongIndex + 1) % songList.length;
+            selectSong(currentSongIndex);
+        }
+
+        function prevSong() {
+            currentSongIndex = (currentSongIndex - 1 + songList.length) % songList.length;
+            selectSong(currentSongIndex);
+        }
+
+        function startTimer() {
+            clearInterval(playInterval);
+            playInterval = setInterval(() => {
+                currentSeconds++;
+                document.getElementById('current-time').textContent = formatTime(currentSeconds);
+                const percent = (currentSeconds / 225) * 100;
+                document.getElementById('progress-bar').style.width = `${Math.min(percent, 100)}%`;
+
+                if (currentSeconds >= 225) {
+                    nextSong();
+                }
+            }, 1000);
+        }
+
+        function seekAudio(e) {
+            const container = document.getElementById('progress-bar-container');
+            const rect = container.getBoundingClientRect();
+            const clickX = e.clientX - rect.left;
+            const percentage = Math.max(0, Math.min(1, clickX / rect.width));
+            if (!useFallbackSynth && audioEl.duration) {
+                audioEl.currentTime = percentage * audioEl.duration;
+            } else {
+                currentSeconds = Math.floor(percentage * 225);
+            }
+            document.getElementById('progress-bar').style.width = `${percentage * 100}%`;
+        }
+
+        function startAudioSynth() {
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                if (oscillator) oscillator.stop();
+
+                oscillator = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+
+                oscillator.type = 'sine';
+                oscillator.frequency.setValueAtTime(songList[currentSongIndex].freq, audioCtx.currentTime);
+                gainNode.gain.setValueAtTime(0.05, audioCtx.currentTime);
+
+                oscillator.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+                oscillator.start();
+            } catch (err) {
+                console.log('Audio Context Error:', err);
+            }
+        }
+
+        function stopAudioSynth() {
+            if (oscillator) {
+                try {
+                    oscillator.stop();
+                } catch(e) {}
+            }
+        }
+    </script>
+</body>
+</html>
